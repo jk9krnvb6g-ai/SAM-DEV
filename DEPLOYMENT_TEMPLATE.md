@@ -1,0 +1,9 @@
+# Deployment Template
+Record actual OS, repo/ref, install path, runtime, port, database target and service name if needed.
+1. Check prerequisites, free port and target DB identity; isolate test credentials from production.
+2. Clone or update existing repo without discarding local config; install locked dependencies and build as required.
+3. Configure environment securely; preserve existing secrets and certificates.
+4. Run manually first, capture logs and test core workflow. Do not bypass safety guards.
+5. Once stable, configure service/autostart and restricted firewall if required.
+Update: stop affected service if needed → git pull --ff-only (on intended branch) → install/build if required → restart → verify. Keep known-good commit and backup/recovery plan. Never blindly reset local changes or migrate production DB.
+Give one copy-paste command block per operation, tailored to the actual environment. Report errors and stop on failure.
