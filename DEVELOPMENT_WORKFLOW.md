@@ -1,4 +1,4 @@
-# Development Workflow V1.0
+# Development Workflow V1.1
 | ขั้น | ผู้รับผิดชอบ | ผลลัพธ์ |
 |---|---|---|
 | 1 Design | ผู้ใช้ + ChatGPT | ขอบเขต ฟังก์ชัน UX/UI DB stack deployment ที่ตกลง |
@@ -12,3 +12,6 @@
 P0 ต้องแก้ก่อนการทดสอบที่ได้รับผลกระทบ เช่น เสี่ยงข้อมูลจริงหรือ build ไม่ผ่าน; อาจทดลองแบบแยกขาดเพื่อวิเคราะห์ได้ถ้าปลอดภัย
 P1 ทดสอบได้แล้วแก้ตามผลจริง; P2 เก็บ backlog
 ก่อน production ตรวจ workflow สำคัญ สิทธิ์ ข้อมูลสำรอง การกู้คืน และการแยก test/production ตามความเสี่ยงจริง
+
+## Deployment & Migration
+ขั้น Design และ Deploy ให้ใช้ [Easy Deployment & Migration Standard](EASY_DEPLOYMENT_MIGRATION_STANDARD.md). เลือกวิธีที่ติดตั้งและย้ายเครื่องง่ายที่สุดตาม stack จริง; รักษา legacy business logic และข้อมูลเดิม. ไม่เพิ่มขั้นตอนที่ไม่จำเป็น.
