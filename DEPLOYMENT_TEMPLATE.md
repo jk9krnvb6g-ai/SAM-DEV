@@ -7,3 +7,6 @@ Record actual OS, repo/ref, install path, runtime, port, database target and ser
 5. Once stable, configure service/autostart and restricted firewall if required.
 Update: stop affected service if needed → git pull --ff-only (on intended branch) → install/build if required → restart → verify. Keep known-good commit and backup/recovery plan. Never blindly reset local changes or migrate production DB.
 Give one copy-paste command block per operation, tailored to the actual environment. Report errors and stop on failure.
+
+## V1.1
+Follow [Easy Deployment & Migration Standard](EASY_DEPLOYMENT_MIGRATION_STANDARD.md). For Windows Node.js default to independent HTTPS service with WinSW. Record runtime version, service account, port, certificate, config/backup paths. Supply Install.ps1, Update.ps1, Backup.ps1, Restore.ps1, Uninstall.ps1 as applicable. Stage updates before downtime, verify health and rollback; test restore and migration with isolated DB credentials. Stop old writer before cutover. Never overwrite production data automatically.
