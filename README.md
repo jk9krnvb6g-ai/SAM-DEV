@@ -1,4 +1,4 @@
-# SAM-DEV V1.0
+# SAM-DEV V1.1
 Samchuk System Development Workflow & AI Skill
 
 ออกแบบให้ครบ พัฒนาให้เรียบง่าย ขึ้นระบบทดสอบให้เร็ว แล้วแก้จากปัญหาจริง
@@ -12,6 +12,7 @@ Samchuk System Development Workflow & AI Skill
 - [Master Prompt](MASTER_PROMPT_TEMPLATE.md)
 - [Code Review](CODE_REVIEW_TEMPLATE.md)
 - [Deployment](DEPLOYMENT_TEMPLATE.md)
+- [Easy Deployment & Migration Standard](EASY_DEPLOYMENT_MIGRATION_STANDARD.md)
 - [Bug Fix](BUG_FIX_PROMPT_TEMPLATE.md)
 - [Changelog](CHANGELOG.md)
 
