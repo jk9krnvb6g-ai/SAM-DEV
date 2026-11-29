@@ -10,3 +10,6 @@ Give one copy-paste command block per operation, tailored to the actual environm
 
 ## V1.1
 Follow [Easy Deployment & Migration Standard](EASY_DEPLOYMENT_MIGRATION_STANDARD.md). For Windows Node.js default to independent HTTPS service with WinSW. Record runtime version, service account, port, certificate, config/backup paths. Supply Install.ps1, Update.ps1, Backup.ps1, Restore.ps1, Uninstall.ps1 as applicable. Stage updates before downtime, verify health and rollback; test restore and migration with isolated DB credentials. Stop old writer before cutover. Never overwrite production data automatically.
+
+## V1.2 — Built-in System Update & Background Service
+ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) ตามความจำเป็นหลัง core workflow ผ่าน: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit และ rollback. ไม่เปิด web update ก่อนทดสอบ security/recovery; ใช้ V1.1 manual update เป็น fallback.
