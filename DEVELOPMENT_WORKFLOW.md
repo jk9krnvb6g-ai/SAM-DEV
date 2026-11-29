@@ -15,3 +15,6 @@ P1 ทดสอบได้แล้วแก้ตามผลจริง; P2 
 
 ## Deployment & Migration
 ขั้น Design และ Deploy ให้ใช้ [Easy Deployment & Migration Standard](EASY_DEPLOYMENT_MIGRATION_STANDARD.md). เลือกวิธีที่ติดตั้งและย้ายเครื่องง่ายที่สุดตาม stack จริง; รักษา legacy business logic และข้อมูลเดิม. ไม่เพิ่มขั้นตอนที่ไม่จำเป็น.
+
+## V1.2 — Built-in System Update & Background Service
+ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) ตามความจำเป็นหลัง core workflow ผ่าน: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit และ rollback. ไม่เปิด web update ก่อนทดสอบ security/recovery; ใช้ V1.1 manual update เป็น fallback.
