@@ -2,7 +2,7 @@
 name: sam-dev
 description: ใช้เมื่อออกแบบ พัฒนา ตรวจ GitHub ติดตั้ง หรือแก้บั๊กระบบตามมาตรฐาน SAM-DEV
 ---
-# SAM-DEV V1.1
+# SAM-DEV V1.2
 ทำระบบให้ใช้งานได้ก่อน แล้วปรับปรุงจากผลทดสอบจริง โดยไม่ลดความปลอดภัยที่จำเป็น
 1. Design: ตกลงขอบเขต ฟังก์ชัน UX/UI ข้อมูล สิทธิ์ เทคโนโลยีและวิธีติดตั้ง
 2. Master Prompt: สร้าง prompt เดียวให้ Google AI Studio สร้างระบบจริง
@@ -23,3 +23,6 @@ description: ใช้เมื่อออกแบบ พัฒนา ตร�
 
 ## Easy Deployment & Migration
 อ่าน [มาตรฐาน V1.1](EASY_DEPLOYMENT_MIGRATION_STANDARD.md) เมื่อออกแบบ ติดตั้ง อัปเดต หรือย้ายระบบ. สำหรับ Node.js บน Windows ใช้ Independent Standalone + HTTPS + WinSW เป็นค่าเริ่มต้น ไม่บังคับ IIS/Gateway. รักษาระบบเดิมที่ทำงานได้และแยก config/runtime/service/logs/backup. ใช้ Install/Update/Backup/Restore/Uninstall scripts ตามความจำเป็นและทดสอบจริง.
+
+## V1.2 — Built-in System Update & Background Service
+ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) ตามความจำเป็นหลัง core workflow ผ่าน: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit และ rollback. ไม่เปิด web update ก่อนทดสอบ security/recovery; ใช้ V1.1 manual update เป็น fallback.
