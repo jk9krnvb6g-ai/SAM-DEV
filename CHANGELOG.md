@@ -1,4 +1,9 @@
 # Changelog
+## 1.2.0
+- Built-in admin-only approved release updates and independent background updater.
+- Windows service autostart/recovery, audit and safe rollback.
+- Optional after core workflow passes; V1.1 and six-step workflow retained.
+
 ## 1.1.0
 - Easy Deployment & Migration Standard.
 - Independent Standalone default for Windows Node.js, standardized layout and script contracts.
