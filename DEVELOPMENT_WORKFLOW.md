@@ -1,4 +1,4 @@
-# Development Workflow V1.1
+# Development Workflow V1.3
 | ขั้น | ผู้รับผิดชอบ | ผลลัพธ์ |
 |---|---|---|
 | 1 Design | ผู้ใช้ + ChatGPT | ขอบเขต ฟังก์ชัน UX/UI DB stack deployment ที่ตกลง |
@@ -18,3 +18,6 @@ P1 ทดสอบได้แล้วแก้ตามผลจริง; P2 
 
 ## V1.2 — Built-in System Update & Background Service
 ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) ตามความจำเป็นหลัง core workflow ผ่าน: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit และ rollback. ไม่เปิด web update ก่อนทดสอบ security/recovery; ใช้ V1.1 manual update เป็น fallback.
+
+## V1.3 — Easy Deployment Kit
+Follow [Easy Deployment Kit V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md): six BAT launchers with reviewed PowerShell, approved exact commit, verified backup, tested in-place update instead of mandatory folder swap, runtime and HTTPS health checks, app-only rollback. Web updater optional. Preserve DB target and safety flags; verify on actual Windows test environment before production.
