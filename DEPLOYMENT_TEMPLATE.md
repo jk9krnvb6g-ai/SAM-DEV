@@ -45,3 +45,49 @@ DB backup/restore เป็นงานแยกที่ผู้ดูแล�
 
 ## 7. เกณฑ์ส่งมอบ
 ตรวจ install/rerun, update, failure/rollback, backup verification, check read-only, restart/reboot/autostart, concurrent operation rejection และ unapproved commit rejection บน Windows และฐาน TEST จริงตามมาตรฐาน V1.3. ยืนยันว่า config/DB target ไม่เปลี่ยนและไม่กระทบระบบอื่น. รายงาน commit, ผลทดสอบจริง, log ที่ไม่เผย secrets, ข้อจำกัดและวิธีกู้คืน. แยกผล CI/mock ออกจากผลเครื่องจริง. ไม่กล่าวว่าพร้อม production เพียงเพราะ build ผ่าน.
+
+
+---
+
+# English
+
+# SAM-DEV V1.3 — Deployment Template
+## 1. Pre-deployment information
+Record actual OS/target machine, GitHub repo and approved commit, app root, runtime/version, port, service/account, canonical config, TLS certificate, DB host/name/environment and backup root. Check prerequisites, space, port, permissions and DB identity; separate TEST and PRODUCTION accounts. Never expose secrets in GitHub or logs.
+## 2. First installation
+- Default Windows Node.js to Independent Standalone + HTTPS + WinSW; IIS/ARR/Gateway not mandatory.
+- Use reviewed approved commit; inspect existing installation before writing; preserve working config, secrets and certificates.
+- Use pinned runtime and lockfile dependencies; build under low privilege, never run dependency scripts as Administrator/SYSTEM.
+- Verify build, runtime import, read-only DB/schema checks and core workflow with TEST DB before service/autostart; restrict firewall as needed.
+- Never bypass safety guards or automatically seed/reset/migrate production DB.
+## 3. Windows maintenance kit
+After acceptance, use BAT as the primary interface, invoking reviewed administrator-approved PowerShell outside App per [V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md).
+| BAT | PowerShell | Purpose |
+|---|---|---|
+| Install_<App>.bat | Install.ps1 | First installation |
+| Update_<App>.bat | Update.ps1 | Update to approved commit |
+| Rollback_<App>.bat | Rollback.ps1 | Application rollback |
+| Backup_<App>.bat | Backup.ps1 | App/Config/Version backup |
+| Check_<App>.bat | Check.ps1 | Read-only status |
+| Restart_<App>.bat | Restart.ps1 | Restart only target service |
+Restore.ps1 and Uninstall.ps1 remain available as needed. Until kit acceptance, use one tailored copy-paste PowerShell set per operation.
+## 4. Update
+1. Check existing health, working tree, service, DB target, space and operation lock. Fetch from configured repo, show current/target commit and changelog; administrator confirms reviewed approved exact commit. Main/latest is not automatically approved.
+2. Back up App/Config/Version and verify integrity including runtime import before changes. Notify downtime and obtain confirmation.
+3. Git example (part of workflow, not a complete update script):
+```powershell
+git fetch origin
+# After reviewing/approving actual SHA, backing up and stopping service as planned
+git checkout --detach $ApprovedCommit
+```
+Verify SHA is approved from configured repo and actual HEAD after checkout. Do not reset local changes or use git pull to deploy unapproved code. Check native exit codes; stderr alone does not imply failure.
+4. For Windows Node.js use in-place update when proven suitable: stop only target service before modifying App, checkout, lockfile install/lint/build with low privilege, verify runtime import, assets and service account permissions. Separate privileged stop/start and activation from build. Pre-downtime staging is optional when activation/rollback are tested; folder swap is not mandatory.
+5. Preserve canonical config and DB target/safety flags; update only version metadata to actual commit. Start service and verify trusted HTTPS, health, DB/schema, frontend and running version; TLS bypass is not acceptance. Report UPDATE SUCCESS only after actual success.
+6. On failure after app changes, restore known-good application backup using tested recovery plan, recheck health and retain logs/failed release. If rollback fails, stop and notify administrator. Never automatically roll back DB or overwrite new data.
+## 5. Rollback, backup and migration
+Select verified backup, show date/commit/DB target, check current DB compatibility, back up current state and confirm before rollback. Restore only App/metadata and verified appropriate config; never arbitrarily change DB target/secrets/TLS. Restrict ACL and protect backups containing secrets.
+DB backup/restore is separately approved and recovery-tested. Migration requires isolated credentials and core workflow testing; stop old writer before cutover and assess new data before rollback. Never automatically restore over production. See [V1.1](EASY_DEPLOYMENT_MIGRATION_STANDARD.md).
+## 6. Web update (optional)
+Use [V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) as needed after core workflow passes: admin-only approved release, independent least-privilege updater, audit and rollback. Do not enable web updater before actual security/recovery testing; use tested BAT/PowerShell fallback.
+## 7. Acceptance
+Test install/rerun, update, failure/rollback, backup verification, read-only check, restart/reboot/autostart, concurrent operation rejection and unapproved commit rejection on actual Windows and TEST DB per V1.3. Verify config/DB target unchanged and other systems unaffected. Report commit, actual tests, sanitized logs, limitations and recovery method. Distinguish CI/mock results from actual machine tests. Build success alone does not establish production readiness.
