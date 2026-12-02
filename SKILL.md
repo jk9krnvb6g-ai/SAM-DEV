@@ -2,7 +2,7 @@
 name: sam-dev
 description: ใช้เมื่อออกแบบ พัฒนา ตรวจ GitHub ติดตั้ง หรือแก้บั๊กระบบตามมาตรฐาน SAM-DEV
 ---
-# SAM-DEV V1.2
+# SAM-DEV V1.3
 ทำระบบให้ใช้งานได้ก่อน แล้วปรับปรุงจากผลทดสอบจริง โดยไม่ลดความปลอดภัยที่จำเป็น
 1. Design: ตกลงขอบเขต ฟังก์ชัน UX/UI ข้อมูล สิทธิ์ เทคโนโลยีและวิธีติดตั้ง
 2. Master Prompt: สร้าง prompt เดียวให้ Google AI Studio สร้างระบบจริง
@@ -26,3 +26,6 @@ description: ใช้เมื่อออกแบบ พัฒนา ตร�
 
 ## V1.2 — Built-in System Update & Background Service
 ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) ตามความจำเป็นหลัง core workflow ผ่าน: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit และ rollback. ไม่เปิด web update ก่อนทดสอบ security/recovery; ใช้ V1.1 manual update เป็น fallback.
+
+## V1.3 — Easy Deployment Kit
+ใช้ [Easy Deployment Kit V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md) สำหรับ Windows: ส่งมอบ Install/Update/Rollback/Backup/Check/Restart .bat ที่เรียก PowerShell ที่ผู้ดูแลอนุมัติ. ใช้ in-place update เมื่อผ่านการทดสอบจริง; backup, exact approved commit, runtime import, HTTPS health และ app-only rollback. ไม่เปลี่ยน DB target หรือ schema อัตโนมัติ. Web updater V1.2 เป็นทางเลือก; ไม่ต้องเปิดก่อน kit ผ่าน. ทดสอบบนเครื่องจริงและ test DB ก่อน production.
