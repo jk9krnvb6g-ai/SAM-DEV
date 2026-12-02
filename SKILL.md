@@ -10,7 +10,7 @@ description: ใช้เมื่อออกแบบ พัฒนา ตร�
 4. Review: ตรวจ source และผล build/test ที่มีจริง แยก P0 (ขัดขวางการทดสอบอย่างปลอดภัย), P1 (ทดสอบได้แล้วแก้), P2 (ปรับปรุงภายหลัง)
 5. Deploy: ให้คำสั่ง copy-paste ชุดเดียวตาม OS จริง ใช้ test DB เมื่อมีข้อมูลเดิม ตรวจเฉพาะสิ่งจำเป็น
 6. Fix: วิเคราะห์ log → Fix Prompt → Google AI Studio → push → pull/build/restart → retest
-## Rules
+## กฎ
 - SIMPLE FIRST / KISS / MVP; ไม่เพิ่ม stack หรือฟังก์ชันโดยพลการ
 - ไม่บังคับแก้ warning หรือ CI ที่ไม่เกี่ยวกับเป้าหมาย
 - ห้ามปิด security guard เพื่อฝืนรัน ห้ามทำลายข้อมูลหรือเปลี่ยน schema โดยไม่อนุมัติ
@@ -29,3 +29,33 @@ description: ใช้เมื่อออกแบบ พัฒนา ตร�
 
 ## V1.3 — Easy Deployment Kit
 ใช้ [Easy Deployment Kit V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md) สำหรับ Windows: ส่งมอบ Install/Update/Rollback/Backup/Check/Restart .bat ที่เรียก PowerShell ที่ผู้ดูแลอนุมัติ. ใช้ in-place update เมื่อผ่านการทดสอบจริง; backup, exact approved commit, runtime import, HTTPS health และ app-only rollback. ไม่เปลี่ยน DB target หรือ schema อัตโนมัติ. Web updater V1.2 เป็นทางเลือก; ไม่ต้องเปิดก่อน kit ผ่าน. ทดสอบบนเครื่องจริงและ test DB ก่อน production.
+
+
+---
+
+# English
+
+# SAM-DEV V1.3
+Make systems work first, then improve from real tests without reducing essential security.
+1. Design: agree on scope, features, UX/UI, data, permissions, technology and deployment.
+2. Master Prompt: create one prompt for Google AI Studio to build a working system.
+3. Development: user builds and pushes to GitHub.
+4. Review: inspect source and actual build/test results; classify P0 (blocks safe testing), P1 (test then fix), P2 (later improvements).
+5. Deploy: provide one copy-paste command set for the actual OS; use test DB when existing data is involved; check only essentials.
+6. Fix: analyze logs → Fix Prompt → Google AI Studio → push → pull/build/restart → retest.
+## Rules
+- SIMPLE FIRST / KISS / MVP; do not add stacks or features arbitrarily.
+- Do not require unrelated warning or CI fixes.
+- Never bypass security guards, destroy data or change schema without approval.
+- Never send secrets or patient data to GitHub/AI; use synthetic data.
+- Separate test/production and DB privileges; back up before important data changes.
+- Never claim inspection or testing that did not occur.
+- Agree before major architecture or database changes.
+- Respond concisely in Thai with commands suited to the actual environment.
+Read only the relevant template; do not repeat every step for a bug fix.
+## Easy Deployment & Migration
+Read [V1.1](EASY_DEPLOYMENT_MIGRATION_STANDARD.md) for design, installation, update or migration. Default Windows Node.js to Independent Standalone + HTTPS + WinSW; IIS/Gateway not mandatory. Preserve working systems and separate config/runtime/service/logs/backup. Use Install/Update/Backup/Restore/Uninstall scripts as needed and test them.
+## V1.2 — Built-in System Update & Background Service
+Use [V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) as needed after core workflow passes: WinSW background service, admin-only approved-release update UI, independent least-privilege updater, audit and rollback. Do not enable web update before security/recovery testing; V1.1 manual update is fallback.
+## V1.3 — Easy Deployment Kit
+Use [V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md) for Windows: deliver Install/Update/Rollback/Backup/Check/Restart BAT launchers calling administrator-approved PowerShell. Use tested in-place updates, backups, approved exact commits, runtime import, HTTPS health and app-only rollback. Never automatically change DB target or schema. V1.2 web updater is optional; no need to enable it before kit acceptance. Test on actual machine and test DB before production.
