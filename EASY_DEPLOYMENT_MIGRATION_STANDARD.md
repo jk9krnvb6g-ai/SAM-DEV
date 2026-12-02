@@ -36,3 +36,6 @@ D:\WebApps\<App>\
 5. หากไม่ผ่าน ให้หยุด writer ใหม่ก่อนย้อนกลับ; ประเมินข้อมูลที่เขียนหลัง cutover ก่อน rollback. ไม่ทับข้อมูลโดยพลการ.
 ## Acceptance
 ติดตั้งใหม่และ restart ได้, update ไม่ทำ config/data หาย, backup/restore ทดสอบได้, ย้ายเครื่องแล้ว core workflow ผ่าน, ไม่กระทบระบบอื่น. รายงานสิ่งที่ทดสอบจริงและสิ่งที่ยังไม่ทดสอบ. ไม่บังคับ CI/OS ที่ไม่ได้ใช้งาน.
+
+## V1.3 — Easy Deployment Kit
+Follow [Easy Deployment Kit V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md): six BAT launchers with reviewed PowerShell, approved exact commit, verified backup, tested in-place update instead of mandatory folder swap, runtime and HTTPS health checks, app-only rollback. Web updater optional. Preserve DB target and safety flags; verify on actual Windows test environment before production.
