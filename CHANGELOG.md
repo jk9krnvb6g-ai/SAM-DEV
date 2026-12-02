@@ -1,4 +1,8 @@
 # Changelog
+## 1.3.0
+- Easy Deployment Kit: six BAT launchers, reviewed PowerShell, verified backups, approved commits, tested in-place updates and app-only rollback.
+- Web updater optional; Windows acceptance required.
+
 ## 1.2.0
 - Built-in admin-only approved release updates and independent background updater.
 - Windows service autostart/recovery, audit and safe rollback.
