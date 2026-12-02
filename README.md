@@ -1,4 +1,4 @@
-# SAM-DEV V1.2
+# SAM-DEV V1.3
 Samchuk System Development Workflow & AI Skill
 
 ออกแบบให้ครบ พัฒนาให้เรียบง่าย ขึ้นระบบทดสอบให้เร็ว แล้วแก้จากปัญหาจริง
@@ -7,6 +7,7 @@ Samchuk System Development Workflow & AI Skill
 ส่ง URL ของ [SKILL.md](SKILL.md) ให้ AI และระบุงาน เช่น `ใช้ SAM-DEV ออกแบบระบบจองห้องประชุม` ให้ AI อ่านไฟล์ก่อนดำเนินงาน การเก็บไฟล์ใน GitHub ไม่ได้ติดตั้ง Skill ใน ChatGPT โดยอัตโนมัติ
 
 ## เอกสาร
+- [Easy Deployment Kit V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md)
 - [Built-in System Update & Background Service](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md)
 - [SKILL.md](SKILL.md)
 - [Development Workflow](DEVELOPMENT_WORKFLOW.md)
