@@ -23,7 +23,7 @@ D:\WebApps\<App>\
 จอง port และชื่อ service ไม่ซ้ำ; ตัวอย่าง Sam_Att 4101, Procurement 4102, ระบบถัดไป 4103–4198 ตามทะเบียนจริง. ตรวจ port ก่อนติดตั้ง. ไม่ถือว่าตัวอย่างคือทะเบียนที่ยืนยันแล้ว. จำกัด firewall เฉพาะเครือข่ายที่ต้องใช้. HTTPS ต้องมี certificate ที่ client เชื่อถือและ SAN ตรงชื่อ/IP; self-signed ใช้ทดสอบตามนโยบายเท่านั้น.
 ## ข้อกำหนด Script
 - Install.ps1: ตรวจ OS/runtime/port/DB, ติดตั้ง dependency จาก lockfile, build, config, manual smoke test ก่อนลง service/autostart; รันซ้ำอย่างปลอดภัย ไม่ทับ config.
-- Update.ps1: ตรวจ branch/ref และ local changes, stage build ก่อนหยุด service, เก็บ known-good release, หยุดเฉพาะ service เป้าหมาย, activate/restart/health check; rollback เมื่อไม่ผ่าน. ไม่ reset หรือ migrate DB อัตโนมัติ.
+- Update.ps1: ตรวจ exact approved commit และ local changes, ใช้ in-place update ที่ทดสอบแล้วตาม V1.3 หรือ staging ที่ผ่านการทดสอบ, เก็บ known-good release, หยุดเฉพาะ service เป้าหมาย, activate/restart/health check; rollback เมื่อไม่ผ่าน. ไม่ reset หรือ migrate DB อัตโนมัติ.
 - Backup.ps1: สำรอง app/version/config และข้อมูลที่ระบบเป็นเจ้าของ; DB ภายนอกใช้วิธี consistent backup ที่ผู้ดูแลอนุมัติ. เข้ารหัส/จำกัดสิทธิ์ backup ที่มี secrets หรือข้อมูลจริง; เก็บนอกเครื่องตามความเสี่ยง.
 - Restore.ps1: ตรวจ manifest/version/checksum และ compatibility, restore ไป staging ก่อน, ตั้งค่า IP/port/paths/service account/DB grants/firewall/certificate ใหม่ตามเครื่องปลายทาง; ไม่ restore DB ทับของเดิมโดยอัตโนมัติ.
 - Uninstall.ps1: ถอนเฉพาะ service/firewall ของระบบนี้; เก็บ config/data/backup เป็นค่าเริ่มต้น; การลบต้องยืนยันแยก.
@@ -70,7 +70,7 @@ Separate backups at D:\Backups\<App> or suitable storage. Paths are adjustable d
 Reserve unique ports/service names; examples Sam_Att 4101, Procurement 4102, subsequent systems 4103–4198 according to actual registry. Check port before installation; examples are not a verified registry. Restrict firewall to required networks. HTTPS requires client-trusted certificate with matching name/IP SAN; self-signed for testing only according to policy.
 ## Script contract
 - Install.ps1: check OS/runtime/port/DB, lockfile dependencies, build, config, manual smoke test before service/autostart; safe rerun without overwriting config.
-- Update.ps1: check branch/ref/local changes, stage build before stopping service, retain known-good release, stop only target service, activate/restart/health check; rollback on failure. No automatic reset or DB migration. See V1.3 exception below.
+- Update.ps1: check exact approved commit/local changes, use tested in-place update per V1.3 or validated staging, retain known-good release, stop only target service, activate/restart/health check; rollback on failure. No automatic reset or DB migration. See V1.3 exception below.
 - Backup.ps1: back up app/version/config and system-owned data; external DB uses administrator-approved consistent backup. Encrypt/restrict backups with secrets or real data; off-machine storage according to risk.
 - Restore.ps1: verify manifest/version/checksum and compatibility, restore to staging first, configure IP/port/paths/service account/DB grants/firewall/certificate for destination; never automatically overwrite existing DB.
 - Uninstall.ps1: remove only target service/firewall; retain config/data/backup by default; deletion requires separate confirmation.

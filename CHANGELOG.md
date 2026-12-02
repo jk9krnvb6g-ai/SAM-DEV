@@ -1,5 +1,6 @@
 # ประวัติการเปลี่ยนแปลง
-## 1.3.0
+## 1.3.0 — Final Edition
+- จัดกลุ่มเอกสาร เพิ่ม README.txt สองภาษา และปรับข้อกำหนดให้สอดคล้องกัน.
 - ชุดติดตั้งง่าย: BAT หกไฟล์, PowerShell ที่ตรวจแล้ว, backup ที่ตรวจสอบได้, commit ที่อนุมัติ, in-place update ที่ทดสอบแล้ว และ rollback เฉพาะ App.
 - Web updater เป็นทางเลือก ต้องทดสอบการยอมรับบน Windows.
 ## 1.2.0
@@ -21,7 +22,8 @@
 # English
 
 # Changelog
-## 1.3.0
+## 1.3.0 — Final Edition
+- Organize documents, add bilingual README.txt and align requirements.
 - Easy Deployment Kit: six BAT launchers, reviewed PowerShell, verified backups, approved commits, tested in-place updates and app-only rollback.
 - Web updater optional; Windows acceptance required.
 

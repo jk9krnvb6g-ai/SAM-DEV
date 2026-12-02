@@ -11,7 +11,7 @@
 - ไม่ปิด safety guard เพื่อฝืนรัน; ไม่ seed/reset/migrate ฐานข้อมูลจริงอัตโนมัติ.
 
 ## 3. ชุดคำสั่งดูแลระบบ Windows
-เมื่อผ่านการทดสอบ ให้ใช้ BAT เป็นช่องทางหลัก โดยเรียก PowerShell ที่ผ่านการตรวจและอนุมัติไว้ภายนอก App ตาม [มาตรฐาน V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md).
+เมื่อผ่านการทดสอบ ให้ใช้ BAT เป็นช่องทางหลัก โดยเรียก PowerShell ที่ผ่านการตรวจและอนุมัติไว้ภายนอก App ตาม [มาตรฐาน V1.3](../Standards/EASY_DEPLOYMENT_KIT_STANDARD.md).
 | ไฟล์ BAT | PowerShell | หน้าที่ |
 |---|---|---|
 | Install_<App>.bat | Install.ps1 | ติดตั้งครั้งแรก |
@@ -38,10 +38,10 @@ git checkout --detach $ApprovedCommit
 
 ## 5. ย้อนกลับ สำรอง และย้ายระบบ
 เลือก backup ที่ตรวจสอบได้ แสดงวันที่/commit/DB target ตรวจ compatibility กับฐานปัจจุบัน สำรองสถานะปัจจุบันและยืนยันก่อน rollback. คืนเฉพาะ App/metadata และค่า config ที่ตรวจแล้ว; ไม่เปลี่ยน DB target/secrets/TLS โดยพลการ. จำกัด ACL และปกป้อง backup ที่มี secrets.
-DB backup/restore เป็นงานแยกที่ผู้ดูแลอนุมัติและทดสอบกู้คืนแล้ว. การย้ายระบบต้องทดสอบ credential แยกและ core workflow; หยุด writer เดิมก่อน cutover และประเมินข้อมูลใหม่ก่อนย้อนกลับ. ห้าม restore ทับ production อัตโนมัติ. อ่าน [มาตรฐาน V1.1](EASY_DEPLOYMENT_MIGRATION_STANDARD.md).
+DB backup/restore เป็นงานแยกที่ผู้ดูแลอนุมัติและทดสอบกู้คืนแล้ว. การย้ายระบบต้องทดสอบ credential แยกและ core workflow; หยุด writer เดิมก่อน cutover และประเมินข้อมูลใหม่ก่อนย้อนกลับ. ห้าม restore ทับ production อัตโนมัติ. อ่าน [มาตรฐาน V1.1](../Standards/EASY_DEPLOYMENT_MIGRATION_STANDARD.md).
 
 ## 6. อัปเดตผ่านหน้าเว็บ (ทางเลือก)
-ใช้ [มาตรฐาน V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) เมื่อจำเป็นหลัง core workflow ผ่าน: admin-only approved release, independent least-privilege updater, audit และ rollback. ไม่เปิด web updater ก่อนทดสอบ security/recovery จริง; ใช้ BAT/PowerShell ที่ผ่านการทดสอบเป็น fallback.
+ใช้ [มาตรฐาน V1.2](../Standards/SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) เมื่อจำเป็นหลัง core workflow ผ่าน: admin-only approved release, independent least-privilege updater, audit และ rollback. ไม่เปิด web updater ก่อนทดสอบ security/recovery จริง; ใช้ BAT/PowerShell ที่ผ่านการทดสอบเป็น fallback.
 
 ## 7. เกณฑ์ส่งมอบ
 ตรวจ install/rerun, update, failure/rollback, backup verification, check read-only, restart/reboot/autostart, concurrent operation rejection และ unapproved commit rejection บน Windows และฐาน TEST จริงตามมาตรฐาน V1.3. ยืนยันว่า config/DB target ไม่เปลี่ยนและไม่กระทบระบบอื่น. รายงาน commit, ผลทดสอบจริง, log ที่ไม่เผย secrets, ข้อจำกัดและวิธีกู้คืน. แยกผล CI/mock ออกจากผลเครื่องจริง. ไม่กล่าวว่าพร้อม production เพียงเพราะ build ผ่าน.
@@ -61,7 +61,7 @@ Record actual OS/target machine, GitHub repo and approved commit, app root, runt
 - Verify build, runtime import, read-only DB/schema checks and core workflow with TEST DB before service/autostart; restrict firewall as needed.
 - Never bypass safety guards or automatically seed/reset/migrate production DB.
 ## 3. Windows maintenance kit
-After acceptance, use BAT as the primary interface, invoking reviewed administrator-approved PowerShell outside App per [V1.3](EASY_DEPLOYMENT_KIT_STANDARD.md).
+After acceptance, use BAT as the primary interface, invoking reviewed administrator-approved PowerShell outside App per [V1.3](../Standards/EASY_DEPLOYMENT_KIT_STANDARD.md).
 | BAT | PowerShell | Purpose |
 |---|---|---|
 | Install_<App>.bat | Install.ps1 | First installation |
@@ -86,8 +86,8 @@ Verify SHA is approved from configured repo and actual HEAD after checkout. Do n
 6. On failure after app changes, restore known-good application backup using tested recovery plan, recheck health and retain logs/failed release. If rollback fails, stop and notify administrator. Never automatically roll back DB or overwrite new data.
 ## 5. Rollback, backup and migration
 Select verified backup, show date/commit/DB target, check current DB compatibility, back up current state and confirm before rollback. Restore only App/metadata and verified appropriate config; never arbitrarily change DB target/secrets/TLS. Restrict ACL and protect backups containing secrets.
-DB backup/restore is separately approved and recovery-tested. Migration requires isolated credentials and core workflow testing; stop old writer before cutover and assess new data before rollback. Never automatically restore over production. See [V1.1](EASY_DEPLOYMENT_MIGRATION_STANDARD.md).
+DB backup/restore is separately approved and recovery-tested. Migration requires isolated credentials and core workflow testing; stop old writer before cutover and assess new data before rollback. Never automatically restore over production. See [V1.1](../Standards/EASY_DEPLOYMENT_MIGRATION_STANDARD.md).
 ## 6. Web update (optional)
-Use [V1.2](SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) as needed after core workflow passes: admin-only approved release, independent least-privilege updater, audit and rollback. Do not enable web updater before actual security/recovery testing; use tested BAT/PowerShell fallback.
+Use [V1.2](../Standards/SYSTEM_UPDATE_BACKGROUND_SERVICE_STANDARD.md) as needed after core workflow passes: admin-only approved release, independent least-privilege updater, audit and rollback. Do not enable web updater before actual security/recovery testing; use tested BAT/PowerShell fallback.
 ## 7. Acceptance
 Test install/rerun, update, failure/rollback, backup verification, read-only check, restart/reboot/autostart, concurrent operation rejection and unapproved commit rejection on actual Windows and TEST DB per V1.3. Verify config/DB target unchanged and other systems unaffected. Report commit, actual tests, sanitized logs, limitations and recovery method. Distinguish CI/mock results from actual machine tests. Build success alone does not establish production readiness.

@@ -36,6 +36,8 @@ Backup: เก็บ app/config/commit/manifest และตรวจ restore/im
 2026-12-02: staging folder swap ทำให้ Git/tsx ใช้งานไม่ได้ (สาเหตุระดับไฟล์/ACL ยังไม่ยืนยัน); rollback กลับ 02d4296 สำเร็จ และ in-place update ไป 6014cfb ผ่าน TSX import, build, WinSW, HTTPS readiness, test DB. เป็นหลักฐานเฉพาะ deployment นี้ ไม่ใช่การรับรองทุกระบบ. ไม่จำเป็นต้องแก้ application business logic เพื่อสร้าง kit.
 
 
+แยก build/dependency scripts ด้วยบัญชีสิทธิ์ต่ำจากงาน privileged ตาม Deployment Template; ไม่รัน dependency scripts เป็น Administrator/SYSTEM.
+
 ---
 
 # English
@@ -76,3 +78,5 @@ Backup: retain app/config/commit/manifest and verify restore/import; restrict pe
 Test on actual Windows with isolated test DB: clean install, rerun preserving config, successful update, failed update with rollback, manual rollback, backup verification, read-only check, restart, reboot/autostart, concurrent operation rejection, invalid/unapproved commit rejection, unchanged config/DB target and unaffected other systems. Test actual service account permissions and TLS; distinguish mock/CI from server results. If not passed, use proven manual method. Documentation alone does not establish BAT readiness.
 ## Procurement lessons
 2026-12-02: staging folder swap caused Git/tsx failures (file/ACL root cause unconfirmed); rollback to 02d4296 succeeded and in-place update to 6014cfb passed TSX import, build, WinSW, HTTPS readiness and test DB checks. Evidence applies only to this deployment, not all systems. No application business logic changes are needed to create the kit.
+
+Separate low-privilege build/dependency scripts from privileged operations per Deployment Template; never run dependency scripts as Administrator/SYSTEM.
